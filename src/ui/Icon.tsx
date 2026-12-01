@@ -1,5 +1,4 @@
 const paths = {
-  brand: "M2 9l9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M2 19l9 5 9-5",
   folder: "M3 19V5h7l2 3h9v11H3Z",
   history: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2",
   settings:
@@ -12,11 +11,24 @@ const paths = {
   warning: "M12 3 2 20h20L12 3Zm0 6v4m0 3v.1",
 } as const;
 
-export function Icon({ name }: { name: keyof typeof paths }) {
+type IconName = keyof typeof paths | "brand";
+
+export function Icon({ name }: { name: IconName }) {
+  if (name === "brand") {
+    return (
+      <img
+        className="icon icon-brand"
+        src="/brand/artlog-app-icon.svg"
+        alt=""
+        aria-hidden="true"
+      />
+    );
+  }
+
   return (
     <svg
       className={`icon icon-${name}`}
-      viewBox={name === "brand" ? "0 0 26 27" : "0 0 24 24"}
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.65"
@@ -25,12 +37,6 @@ export function Icon({ name }: { name: keyof typeof paths }) {
       aria-hidden="true"
     >
       <path d={paths[name]} />
-      {name === "brand" && (
-        <path
-          className="brand-spark"
-          d="M22 1c0 2.4 1.2 3.6 3.5 3.6-2.3 0-3.5 1.2-3.5 3.6 0-2.4-1.2-3.6-3.5-3.6C20.8 4.6 22 3.4 22 1Z"
-        />
-      )}
     </svg>
   );
 }

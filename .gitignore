@@ -1,5 +1,6 @@
 # Local planning and handoff material. Keep these files out of Git history.
 /docs/
+/mockups/
 
 # Build outputs and local project data
 /node_modules/

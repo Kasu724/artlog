@@ -109,13 +109,7 @@ button:disabled {
 
 .brand-mark .icon {
   width: 26px;
-  height: 27px;
-  color: var(--purple);
-}
-
-.brand-spark {
-  fill: var(--accent);
-  stroke: none;
+  height: 26px;
 }
 
 .project-nav {
