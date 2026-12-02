@@ -893,22 +893,21 @@ export default function App() {
             )}
 
             {view === "settings" && settingsDraft && (
-              <>
-                <SettingsView
-                  project={project}
-                  settings={settingsDraft}
-                  health={health}
-                  healthState={healthState}
-                  healthError={healthError}
-                  busy={busy}
-                  onChange={setSettingsDraft}
-                  onSave={(event) => void saveProjectSettings(event)}
-                  onCheckHealth={() => void checkRepositoryHealth(project.id)}
-                  onCompression={(enabled) =>
-                    void toggleHistoryCompression(project.id, enabled)
-                  }
-                  onRepack={(mode) => void repackHistory(project.id, mode)}
-                />
+              <SettingsView
+                project={project}
+                settings={settingsDraft}
+                health={health}
+                healthState={healthState}
+                healthError={healthError}
+                busy={busy}
+                onChange={setSettingsDraft}
+                onSave={(event) => void saveProjectSettings(event)}
+                onCheckHealth={() => void checkRepositoryHealth(project.id)}
+                onCompression={(enabled) =>
+                  void toggleHistoryCompression(project.id, enabled)
+                }
+                onRepack={(mode) => void repackHistory(project.id, mode)}
+              >
                 <ProjectOptions
                   key={`${project.id}:${project.name}`}
                   project={project}
@@ -926,7 +925,7 @@ export default function App() {
                     setConfirmDelete(true);
                   }}
                 />
-              </>
+              </SettingsView>
             )}
           </div>
         )}
