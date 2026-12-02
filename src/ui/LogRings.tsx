@@ -20,7 +20,7 @@ export function LogRings({ className }: LogRingsProps) {
           cy="50"
           r={radius}
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.1"
         />
       ))}
     </svg>

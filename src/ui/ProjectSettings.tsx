@@ -11,6 +11,9 @@ import { Icon } from "./Icon";
 import { LogRings } from "./LogRings";
 import "./project-settings.css";
 
+const minDelay = 250;
+const maxDelay = 10000;
+
 export function SettingsView({
   project,
   settings,
@@ -47,6 +50,10 @@ export function SettingsView({
     settings.debounceMs === project.settings.debounceMs &&
     settings.tracked.length === project.settings.tracked.length &&
     settings.tracked.every((path) => project.settings.tracked.includes(path));
+  const delayProgress = Math.min(
+    100,
+    Math.max(0, ((settings.debounceMs - minDelay) / (maxDelay - minDelay)) * 100),
+  );
   return (
     <section aria-labelledby="settings-title">
       <div className="settings-page-header">
@@ -89,21 +96,26 @@ export function SettingsView({
               <output htmlFor="stability-delay">
                 {(settings.debounceMs / 1000).toFixed(2)} s
               </output>
-              <input
-                id="stability-delay"
-                type="range"
-                min={250}
-                max={10000}
-                step={250}
-                value={settings.debounceMs}
-                aria-valuetext={`${settings.debounceMs / 1000} seconds`}
-                onChange={(event) =>
-                  onChange({
-                    ...settings,
-                    debounceMs: Number(event.target.value),
-                  })
-                }
-              />
+              <span className="stability-slider">
+                <span className="stability-track" aria-hidden="true">
+                  <span style={{ width: `${delayProgress}%` }} />
+                </span>
+                <input
+                  id="stability-delay"
+                  type="range"
+                  min={minDelay}
+                  max={maxDelay}
+                  step={250}
+                  value={settings.debounceMs}
+                  aria-valuetext={`${settings.debounceMs / 1000} seconds`}
+                  onChange={(event) =>
+                    onChange({
+                      ...settings,
+                      debounceMs: Number(event.target.value),
+                    })
+                  }
+                />
+              </span>
               <div className="range-ends" aria-hidden="true">
                 <span>250 ms</span>
                 <span>10 s</span>

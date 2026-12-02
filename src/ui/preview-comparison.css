@@ -132,9 +132,11 @@
 
 .preview-thumb-stage,
 .preview-state {
-  aspect-ratio: 1.25;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.5;
   min-height: 132px;
-  max-height: clamp(152px, calc(100vh - 385px), 460px);
+  max-height: clamp(152px, calc(100vh - 450px), 380px);
   border: 1px solid var(--control-border);
   border-radius: var(--radius);
   background: var(--inset);
@@ -201,7 +203,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 9px 14px;
-  margin: 0 0 8px;
+  margin: 12px 0 8px;
 }
 .preview-pan-controls,
 .compare-modes {

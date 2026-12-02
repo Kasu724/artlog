@@ -119,13 +119,67 @@
   gap: 6px 12px;
 }
 
-.setting-range input {
+.stability-slider {
+  --thumb-size: 16px;
+  position: relative;
   grid-area: 1 / 2;
-  width: 100%;
   height: 24px;
+}
+
+.stability-track {
+  position: absolute;
+  inset-inline: calc(var(--thumb-size) / 2);
+  top: 50%;
+  height: 7px;
+  transform: translateY(-50%);
+  overflow: hidden;
+  border: 1px solid var(--control-border);
+  border-radius: 5px;
+  background: var(--inset);
+  pointer-events: none;
+}
+
+.stability-track > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.stability-slider input {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
   margin: 0;
-  accent-color: var(--accent);
+  appearance: none;
+  background: transparent;
   cursor: pointer;
+}
+
+.stability-slider input::-webkit-slider-thumb {
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  appearance: none;
+  border: 2px solid var(--heading);
+  border-radius: 50%;
+  background: var(--canvas);
+}
+
+.stability-slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border: 2px solid var(--heading);
+  border-radius: 50%;
+  background: var(--canvas);
+}
+
+.stability-slider input:disabled {
+  cursor: not-allowed;
+}
+
+fieldset:disabled .stability-track > span {
+  background: var(--disabled-surface);
 }
 
 .setting-range output {
@@ -285,7 +339,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .setting-range input,
+  .stability-slider,
   .range-ends {
     grid-area: auto;
     grid-column: 1 / -1;
@@ -301,7 +355,16 @@
     opacity: 1;
   }
 
-  .switch-control > span {
+  .switch-control > span,
+  .stability-track {
     display: none;
+  }
+
+  .stability-slider input {
+    appearance: auto;
+  }
+
+  .stability-slider input::-webkit-slider-thumb {
+    appearance: auto;
   }
 }

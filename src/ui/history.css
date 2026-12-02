@@ -93,6 +93,11 @@
   background: var(--selection);
 }
 
+.selected .timeline-meta,
+.selected .timeline-note {
+  color: var(--on-accent);
+}
+
 .choosing-comparison .timeline-entry.comparison-candidate {
   border-color: var(--control-border);
   background: var(--surface);
@@ -318,6 +323,35 @@
 
 .restore-actions .restore-place {
   border-width: 1.5px;
+}
+
+@media (max-width: 900px) {
+  .timeline-list {
+    --timeline-track: 6px;
+  }
+
+  .timeline-row {
+    gap: 2px;
+    padding-inline-start: 16px;
+  }
+
+  .timeline-entry {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .timeline-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-thumbnail-placeholder {
+    gap: 1px;
+    font-size: 9px;
+  }
 }
 
 @media (max-width: 740px) {

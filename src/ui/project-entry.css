@@ -65,9 +65,10 @@
 }
 
 .recent-projects h2 {
+  max-width: 12ch;
   margin: 0 0 22px;
   color: var(--rail-text);
-  font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--body-font);
+  font: 700 clamp(22px, 2.6vw, 34px)/1.15 var(--body-font);
 }
 
 .recent-projects ul {
@@ -114,6 +115,11 @@
   color: var(--disabled-text);
 }
 
+.recent-projects-empty {
+  max-width: 23ch;
+  font-size: clamp(13px, 1.3vw, 18px);
+}
+
 @media (max-width: 600px), (max-height: 520px) {
   .welcome-layout {
     justify-content: center;
@@ -140,6 +146,7 @@
   }
 
   .recent-projects h2 {
+    max-width: none;
     margin-bottom: 14px;
   }
 }
