@@ -1,6 +1,6 @@
 .compare-panel {
   min-width: 0;
-  padding-top: 8px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
 }
 .compare-picker {
@@ -59,7 +59,11 @@
 .compare-slots {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.compare-slots.current-preview-only {
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
 }
 .preview-pane {
   display: flex;
@@ -301,7 +305,9 @@
 }
 
 @media (max-width: 520px) {
-  .compare-slots {
+  .compare-slots,
+  .compare-slots.current-preview-only {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 6px;
   }
   .preview-pane > .preview-card-label {

@@ -15,6 +15,7 @@ import type {
   ViewName,
 } from "../types";
 import { Icon } from "./Icon";
+import { LogRings } from "./LogRings";
 import { ProjectOptions, SettingsView } from "./ProjectSettings";
 import { HistoryTimeline, VersionDetail } from "./History";
 import { PreviewComparison } from "./PreviewComparison";
@@ -825,7 +826,10 @@ export default function App() {
 
             {view === "history" && (
               <>
-                <h2 className="page-heading">History</h2>
+                <div className="history-page-header">
+                  <h2 className="page-heading">History</h2>
+                  <LogRings className="history-rings" />
+                </div>
                 <div className="history-layout">
                   <HistoryTimeline
                     projectId={project.id}

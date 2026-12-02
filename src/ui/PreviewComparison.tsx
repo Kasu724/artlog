@@ -349,63 +349,6 @@ export function PreviewComparison({
           </div>
         )}
       </div>
-      <div className="preview-controls-row">
-        <div
-          className="compare-modes"
-          role="group"
-          aria-label="Comparison mode"
-        >
-          <button
-            aria-pressed={mode === "side"}
-            disabled={!comparisonCommit}
-            onClick={() => setMode("side")}
-          >
-            Side by side
-          </button>
-          <button
-            aria-pressed={mode === "overlay"}
-            disabled={!sameDimensions}
-            onClick={() => setMode("overlay")}
-          >
-            Overlay
-          </button>
-          <button
-            aria-pressed={mode === "difference"}
-            disabled={!sameDimensions}
-            onClick={() => setMode("difference")}
-          >
-            Difference
-          </button>
-        </div>
-        <div
-          className="preview-pan-controls"
-          role="group"
-          aria-label="Synchronized zoom and pan controls"
-        >
-          <button
-            aria-label="Zoom out"
-            onClick={() => zoomBy(-0.15)}
-            disabled={!anyPreview || zoom <= 1}
-          >
-            −
-          </button>
-          <span>{Math.round(zoom * 100)}%</span>
-          <button
-            aria-label="Zoom in"
-            onClick={() => zoomBy(0.15)}
-            disabled={!anyPreview || zoom >= 5}
-          >
-            ＋
-          </button>
-          <button
-            aria-label="Reset zoom and pan"
-            disabled={!anyPreview}
-            onClick={resetView}
-          >
-            Reset
-          </button>
-        </div>
-      </div>
       {mode === "overlay" && sameDimensions && (
         <label className="opacity-control">
           Current version opacity{" "}
@@ -489,7 +432,9 @@ export function PreviewComparison({
           />
         </div>
       ) : (
-        <div className="compare-slots">
+        <div
+          className={`compare-slots${!comparisonCommit ? " current-preview-only" : ""}`}
+        >
           <PreviewPane
             label="Previous version"
             path={selection?.path ?? path}
@@ -524,6 +469,63 @@ export function PreviewComparison({
           />
         </div>
       )}
+      <div className="preview-controls-row">
+        <div
+          className="compare-modes"
+          role="group"
+          aria-label="Comparison mode"
+        >
+          <button
+            aria-pressed={mode === "side"}
+            disabled={!comparisonCommit}
+            onClick={() => setMode("side")}
+          >
+            Side by side
+          </button>
+          <button
+            aria-pressed={mode === "overlay"}
+            disabled={!sameDimensions}
+            onClick={() => setMode("overlay")}
+          >
+            Overlay
+          </button>
+          <button
+            aria-pressed={mode === "difference"}
+            disabled={!sameDimensions}
+            onClick={() => setMode("difference")}
+          >
+            Difference
+          </button>
+        </div>
+        <div
+          className="preview-pan-controls"
+          role="group"
+          aria-label="Synchronized zoom and pan controls"
+        >
+          <button
+            aria-label="Zoom out"
+            onClick={() => zoomBy(-0.15)}
+            disabled={!anyPreview || zoom <= 1}
+          >
+            −
+          </button>
+          <span>{Math.round(zoom * 100)}%</span>
+          <button
+            aria-label="Zoom in"
+            onClick={() => zoomBy(0.15)}
+            disabled={!anyPreview || zoom >= 5}
+          >
+            ＋
+          </button>
+          <button
+            aria-label="Reset zoom and pan"
+            disabled={!anyPreview}
+            onClick={resetView}
+          >
+            Reset
+          </button>
+        </div>
+      </div>
       {mode === "difference" && differenceState === "loading" && (
         <p className="muted-caption" role="status">
           Calculating pixel differences at up to 1024 pixels per edge…
