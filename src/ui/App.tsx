@@ -675,6 +675,7 @@ export default function App() {
             className="project-title"
             title={joinPath(project.root, workingPath)}
           >
+            <Icon name="file" />
             <bdi>{workingPath}</bdi>
           </h1>
           <span

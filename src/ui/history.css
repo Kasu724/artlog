@@ -52,20 +52,20 @@
   width: 9px;
   height: 9px;
   transform: translateY(-50%);
-  border: 1px solid var(--purple);
+  border: 1px solid var(--heading);
   border-radius: 50%;
   background: var(--canvas);
 }
 
 .timeline-row[data-current="true"] .timeline-dot {
-  border-color: var(--accent);
+  border-color: var(--heading);
   background: var(--accent);
 }
 
 .timeline-edit {
   flex: none;
   padding: 4px;
-  color: var(--purple);
+  color: var(--heading);
 }
 
 .timeline-entry {
@@ -88,7 +88,7 @@
 }
 
 .timeline-entry.selected {
-  border-color: var(--accent);
+  border-color: var(--control-border);
   background: var(--selection);
 }
 
@@ -99,8 +99,8 @@
 
 .choosing-comparison .timeline-entry.comparison-candidate:hover,
 .choosing-comparison .timeline-entry.comparison-candidate:focus-visible {
-  border-color: var(--purple);
-  background: var(--purple-surface);
+  border-color: var(--heading);
+  background: var(--highlight-surface);
 }
 
 .choosing-comparison .timeline-entry:disabled:not(.selected) {
@@ -146,7 +146,7 @@
 }
 
 .kind-checkpoint {
-  background: var(--purple-surface);
+  background: var(--highlight-surface);
   color: var(--text);
 }
 
@@ -195,7 +195,7 @@
 }
 
 .timeline-thumbnail-placeholder .icon {
-  color: var(--purple);
+  color: var(--heading);
 }
 
 .timeline-empty {
@@ -274,7 +274,7 @@
 }
 
 .detail-note .icon {
-  color: var(--purple);
+  color: var(--heading);
 }
 
 .version-file-name {
@@ -304,14 +304,6 @@
   gap: 8px 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
-}
-
-.restore-copy:not(:disabled) {
-  background: var(--purple);
-}
-
-.restore-copy:hover:not(:disabled) {
-  background: var(--focus);
 }
 
 .restore-place:not(:disabled) {

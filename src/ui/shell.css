@@ -1,40 +1,50 @@
 :root {
-  color-scheme: dark;
-  --canvas: #37363a;
-  --rail: #323135;
-  --surface: #403f44;
-  --inset: #302f33;
-  --border: #55535b;
-  --control-border: #817c86;
-  --text: #f2eee8;
-  --muted: #c1bbc1;
-  --accent: #e7834e;
-  --accent-hover: #f39865;
-  --on-accent: #251a16;
-  --selection: #55443e;
-  --purple: #c6b6ef;
-  --purple-surface: #514663;
-  --warning-text: #ffc2a7;
-  --warning-border: #a06c54;
-  --warning-surface: #4e3d38;
-  --radius: 6px;
-  --focus: #e0d0ff;
+  color-scheme: light;
+  --terracotta: #a02f15;
+  --gold: #fdbb3e;
+  --cream: #fff0d6;
+  --canvas: var(--cream);
+  --rail: var(--terracotta);
+  --rail-text: var(--cream);
+  --rail-muted: #ffdfb4;
+  --rail-hover: #852612;
+  --rail-border: #efae78;
+  --surface: #fff6e7;
+  --inset: #f6e3c7;
+  --border: #d3ac83;
+  --control-border: #925c3e;
+  --text: #3b2017;
+  --muted: #76513c;
+  --accent: var(--gold);
+  --accent-hover: #f4a92d;
+  --on-accent: #652312;
+  --selection: var(--accent);
+  --highlight-surface: #ffe4b3;
+  --heading: var(--terracotta);
+  --warning-text: #812711;
+  --warning-border: #a95134;
+  --warning-surface: #ffe2c9;
+  --danger: #842916;
+  --danger-hover: #692013;
+  --disabled-surface: #f0dfc6;
+  --disabled-text: #795840;
+  --backdrop: #3b2017a6;
+  --ring: #f2cd91;
+  --radius: 8px;
+  --focus: #792b17;
   --heading-font: Georgia, "Times New Roman", serif;
+  --body-font: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --mono-font: ui-monospace, Consolas, monospace;
   --workspace-padding: clamp(18px, 2.5vw, 36px);
+  --page-title-size: clamp(32px, 4vw, 52px);
 
   background: var(--canvas);
   color: var(--text);
-  font:
-    14px/1.45 "Segoe UI",
-    -apple-system,
-    BlinkMacSystemFont,
-    system-ui,
-    sans-serif;
+  font: 14px/1.45 var(--body-font);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  accent-color: var(--accent);
+  accent-color: var(--terracotta);
 }
 
 * {
@@ -66,6 +76,12 @@ button:disabled {
   outline-offset: 3px;
 }
 
+.log-rings {
+  display: block;
+  color: var(--ring);
+  pointer-events: none;
+}
+
 .icon {
   display: inline-block;
   flex: none;
@@ -90,26 +106,29 @@ button:disabled {
 
 .project-rail {
   grid-area: 2 / 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 86px;
-  padding: 16px 8px;
-  border-right: 1px solid var(--border);
+  width: clamp(138px, 15vw, 218px);
+  padding: var(--workspace-padding) 10px;
   background: var(--rail);
+}
+
+.project-rail,
+.home-rail,
+.topbar {
+  --focus: var(--rail-text);
+  color: var(--rail-text);
 }
 
 .brand-mark {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--text);
-  font: 600 27px/1 var(--heading-font);
+  color: inherit;
+  font: 700 clamp(24px, 3vw, 36px)/1 var(--heading-font);
 }
 
 .brand-mark .icon {
-  width: 26px;
-  height: 26px;
+  width: 40px;
+  height: 40px;
 }
 
 .project-nav {
@@ -119,17 +138,17 @@ button:disabled {
 
 .nav-button {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 58px;
-  padding: 6px;
+  gap: clamp(7px, 1vw, 15px);
+  min-height: 44px;
+  padding: 7px clamp(8px, 1.15vw, 16px);
   border: 1px solid transparent;
   border-radius: var(--radius);
   background: transparent;
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--rail-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
 }
 
 .nav-button .icon {
@@ -138,41 +157,40 @@ button:disabled {
 }
 
 .nav-button:hover {
-  background: var(--inset);
-  color: var(--text);
+  background: var(--rail-hover);
 }
 
 .nav-button.active {
-  border-color: var(--purple-surface);
-  background: var(--purple-surface);
-  box-shadow: inset 3px 0 var(--purple);
-  color: var(--text);
-}
-
-.nav-button.active .icon {
-  color: var(--purple);
+  background: var(--selection);
+  color: var(--on-accent);
+  font-weight: 700;
 }
 
 .topbar {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: clamp(12px, 1.75vw, 26px);
   min-height: 64px;
   padding: 9px var(--workspace-padding);
-  border-bottom: 1px solid var(--border);
   background: var(--rail);
 }
 
 .project-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   flex: 1;
   min-width: 0;
   margin: 0;
-  padding-left: 16px;
-  overflow: hidden;
-  border-left: 1px solid var(--control-border);
-  font-size: 15px;
+  padding-inline-start: clamp(12px, 1.75vw, 26px);
+  border-inline-start: 1px solid var(--rail-border);
+  font-size: clamp(14px, 1.45vw, 19px);
   font-weight: 650;
+}
+
+.project-title bdi {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -182,9 +200,8 @@ button:disabled {
   align-items: center;
   gap: 7px;
   padding: 4px 9px;
-  border: 1px solid var(--control-border);
+  border: 1px solid var(--rail-border);
   border-radius: 20px;
-  color: var(--muted);
   font-size: 13px;
 }
 
@@ -202,22 +219,17 @@ button:disabled {
 }
 
 .state-current {
-  border-color: var(--purple);
-  color: var(--text);
+  border-color: transparent;
 }
 
 .state-current .capture-indicator {
-  color: var(--purple);
-}
-
-.state-paused .capture-indicator,
-.state-capturing .capture-indicator {
-  color: var(--purple);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .state-error {
-  border-color: var(--warning-border);
-  color: var(--warning-text);
+  border-color: var(--rail-muted);
 }
 
 .project-view-shell {
@@ -237,7 +249,7 @@ button:disabled {
   gap: 8px;
   min-height: 38px;
   padding: 7px 14px;
-  border: 1px solid transparent;
+  border: 1px solid var(--control-border);
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--on-accent);
@@ -251,9 +263,8 @@ button:disabled {
 }
 
 .secondary-button {
-  border-color: var(--control-border);
-  background: var(--surface);
-  color: var(--text);
+  background: var(--canvas);
+  color: var(--heading);
 }
 
 .secondary-button:hover:not(:disabled) {
@@ -263,8 +274,8 @@ button:disabled {
 .primary-button:disabled,
 .secondary-button:disabled {
   border-color: var(--border);
-  background: var(--surface);
-  color: var(--muted);
+  background: var(--disabled-surface);
+  color: var(--disabled-text);
 }
 
 .compact-button {
@@ -316,13 +327,14 @@ button:disabled {
 }
 
 .text-button:hover:not(:disabled) {
-  border-color: var(--purple);
-  background: var(--purple-surface);
+  border-color: var(--heading);
+  background: var(--highlight-surface);
 }
 
 .text-button:disabled {
   border-color: var(--border);
-  color: var(--muted);
+  background: var(--disabled-surface);
+  color: var(--disabled-text);
 }
 
 .quiet-button {
@@ -346,15 +358,26 @@ button:disabled {
 .home-button {
   display: inline-flex;
   flex: none;
-  padding: 4px 6px;
-  font: 600 27px/1 var(--heading-font);
+  padding: 0 5px 0 0;
+  color: var(--rail-text);
+  font-family: var(--heading-font);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.home-button:hover:not(:disabled) {
+  background: var(--rail-hover);
+}
+
+.home-button:disabled {
+  color: var(--rail-muted);
 }
 
 .page-heading {
   margin: 0 0 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--purple);
-  font: 500 clamp(32px, 4vw, 47px)/1.13 var(--heading-font);
+  color: var(--heading);
+  font: 700 var(--page-title-size)/1.13 var(--heading-font);
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
@@ -378,6 +401,24 @@ button:disabled {
 }
 
 @media (max-width: 680px) {
+  .app-shell:not(.home-shell) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .app-shell:not(.home-shell) .workspace {
+    grid-area: 3 / 1;
+  }
+
+  .project-rail {
+    width: auto;
+    padding: 8px var(--workspace-padding) 12px;
+  }
+
+  .project-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .project-topbar {
     flex-wrap: wrap;
     column-gap: 10px;
@@ -385,5 +426,15 @@ button:disabled {
 
   .project-topbar .capture-pill {
     max-width: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .nav-button.active {
+    border-color: Highlight;
+  }
+
+  .log-rings {
+    display: none;
   }
 }

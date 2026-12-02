@@ -139,8 +139,7 @@
 }
 
 .switch-control input:checked + span {
-  border-color: var(--purple);
-  background: var(--purple);
+  background: var(--accent);
 }
 
 .switch-control input:checked + span::after {
@@ -168,11 +167,11 @@
   grid-column: 1 / -1;
   width: 100%;
   margin: 0;
-  accent-color: var(--purple);
+  accent-color: var(--terracotta);
 }
 
 .setting-range output {
-  color: var(--purple);
+  color: var(--heading);
   font-variant-numeric: tabular-nums;
 }
 
@@ -222,7 +221,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 0;
-  border-top: 1px solid var(--purple);
+  border-top: 1px solid var(--border);
 }
 
 .settings-save-status {
@@ -234,5 +233,5 @@
 }
 
 .settings-save-status .icon {
-  color: var(--purple);
+  color: var(--heading);
 }

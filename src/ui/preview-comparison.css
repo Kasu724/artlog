@@ -71,7 +71,7 @@
   border-radius: var(--radius);
 }
 .preview-frame.timeline-picker-armed {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--focus);
   outline-offset: -1px;
 }
 .preview-frame.comparison-target {
@@ -90,7 +90,7 @@
   outline-offset: -3px;
 }
 .comparison-target:hover .preview-state {
-  border-color: var(--purple);
+  border-color: var(--heading);
 }
 .timeline-picker-hint {
   position: absolute;
@@ -100,7 +100,7 @@
   pointer-events: none;
   margin: 0;
   padding: 6px 9px;
-  background: var(--purple-surface);
+  background: var(--highlight-surface);
   color: var(--text);
   font-size: 12px;
 }
@@ -171,7 +171,7 @@
 .preview-state > .icon {
   width: 28px;
   height: 28px;
-  color: var(--purple);
+  color: var(--heading);
 }
 .preview-state-error {
   max-height: none;
@@ -221,9 +221,8 @@
   background: var(--inset);
 }
 .compare-modes button[aria-pressed="true"]:not(:disabled) {
-  border-color: var(--purple);
-  background: var(--purple-surface);
-  color: var(--text);
+  background: var(--selection);
+  color: var(--on-accent);
 }
 .preview-pan-controls button:disabled,
 .compare-modes button:disabled {
@@ -285,7 +284,7 @@
 .opacity-control input {
   flex: 1 1 130px;
   min-width: 110px;
-  accent-color: var(--purple);
+  accent-color: var(--terracotta);
 }
 .opacity-control span {
   min-width: 38px;

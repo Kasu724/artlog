@@ -30,7 +30,7 @@
 }
 
 .welcome-notice {
-  color: var(--purple);
+  color: var(--heading);
 }
 
 .home-rail {
@@ -77,8 +77,14 @@
   width: 100%;
   min-width: 0;
   padding: 10px 13px;
+  border-color: var(--rail-border);
   background: transparent;
+  color: var(--rail-text);
   text-align: left;
+}
+
+.recent-project-button:hover:not(:disabled) {
+  background: var(--rail-hover);
 }
 
 .recent-project-button > bdi {
@@ -91,9 +97,13 @@
 .recent-project-location,
 .recent-projects-empty {
   margin: 0;
-  color: var(--muted);
+  color: var(--rail-muted);
   font-size: 12px;
   font-weight: 400;
+}
+
+.recent-project-button:disabled .recent-project-location {
+  color: var(--disabled-text);
 }
 
 @media (max-width: 600px) {
