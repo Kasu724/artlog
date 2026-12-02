@@ -2,29 +2,45 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 24px;
+  gap: clamp(24px, 4vh, 40px);
   min-width: 0;
-  padding: var(--workspace-padding);
+  padding: clamp(235px, 42vh, 395px) var(--workspace-padding) 40px;
   text-align: center;
+}
+
+.welcome-heading {
+  position: relative;
+  width: 100%;
+}
+
+.welcome-rings {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100%, clamp(300px, 39vw, 550px));
+  height: auto;
+  clip-path: inset(0 0 46%);
+  transform: translate(-50%, -54%);
 }
 
 .welcome-layout h1 {
   margin: 0;
-  font: 600 clamp(52px, 8vw, 88px)/1.04 var(--heading-font);
+  color: var(--heading);
+  font: 700 clamp(64px, 9vw, 104px)/1.04 var(--heading-font);
   letter-spacing: -0.04em;
 }
 
 .welcome-action {
-  width: min(100%, 250px);
-  min-height: 48px;
-  font-size: 15px;
+  width: min(100%, 420px);
+  min-height: 64px;
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 700;
 }
 
 .welcome-error,
 .welcome-notice {
-  width: min(100%, 270px);
+  width: min(100%, 420px);
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -35,9 +51,9 @@
 
 .home-rail {
   grid-area: 2 / 1;
-  width: clamp(172px, 25vw, 300px);
+  width: clamp(190px, 23vw, 300px);
   padding: clamp(24px, 5vh, 50px) clamp(18px, 2.5vw, 30px);
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--rail-border);
   background: var(--rail);
 }
 
@@ -49,17 +65,9 @@
 }
 
 .recent-projects h2 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 16px;
-  font: 500 22px/1.15 var(--heading-font);
-}
-
-.recent-projects h2::after {
-  flex: 1;
-  border-top: 1px solid var(--control-border);
-  content: "";
+  margin: 0 0 22px;
+  color: var(--rail-text);
+  font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--body-font);
 }
 
 .recent-projects ul {
@@ -98,12 +106,24 @@
 .recent-projects-empty {
   margin: 0;
   color: var(--rail-muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
 }
 
 .recent-project-button:disabled .recent-project-location {
   color: var(--disabled-text);
+}
+
+@media (max-width: 600px), (max-height: 520px) {
+  .welcome-layout {
+    justify-content: center;
+    gap: 24px;
+    padding-block: 40px;
+  }
+
+  .welcome-rings {
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {
@@ -114,7 +134,12 @@
   .home-rail {
     grid-area: 3 / 1 / auto / -1;
     width: 100%;
-    border-top: 1px solid var(--border);
+    padding: 22px var(--workspace-padding);
+    border-top: 1px solid var(--rail-border);
     border-right: 0;
+  }
+
+  .recent-projects h2 {
+    margin-bottom: 14px;
   }
 }
