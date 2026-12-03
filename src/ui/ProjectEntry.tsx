@@ -1,6 +1,5 @@
 import { useId } from "react";
 import type { RecentProject } from "./recent-projects";
-import { LogRings } from "./LogRings";
 import "./project-entry.css";
 
 export function Welcome({
@@ -16,10 +15,7 @@ export function Welcome({
 }) {
   return (
     <section className="welcome-layout">
-      <div className="welcome-heading">
-        <LogRings className="welcome-rings" count={4} />
-        <h1>ArtLog</h1>
-      </div>
+      <h1>ArtLog</h1>
       <button
         className="primary-button welcome-action"
         onClick={onChooseClip}

@@ -704,6 +704,11 @@ export default function App() {
 
       {project ? (
         <aside className="project-rail">
+          {view === "history" && (
+            <div className="log-rings-background" aria-hidden="true">
+              <LogRings className="history-rings" />
+            </div>
+          )}
           <nav className="project-nav" aria-label="Project views">
             {(
               [
@@ -736,6 +741,18 @@ export default function App() {
       )}
 
       <section className="workspace">
+        {(!project || view === "settings") && (
+          <div className="log-rings-background" aria-hidden="true">
+            {!project ? (
+              <>
+                <LogRings className="welcome-rings-upper" />
+                <LogRings className="welcome-rings-lower" />
+              </>
+            ) : (
+              <LogRings className="settings-rings" />
+            )}
+          </div>
+        )}
         {!project ? (
           <Welcome
             busy={busy}
@@ -828,7 +845,6 @@ export default function App() {
               <>
                 <div className="history-page-header">
                   <h2 className="page-heading">History</h2>
-                  <LogRings className="history-rings" count={3} />
                 </div>
                 <div className="history-layout">
                   <HistoryTimeline

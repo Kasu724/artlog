@@ -30,6 +30,7 @@
   --disabled-text: #795840;
   --backdrop: #3b2017a6;
   --ring: #fae4bd;
+  --rail-ring: #ac3f24;
   --radius: 8px;
   --focus: #792b17;
   --heading-font: Georgia, "Times New Roman", serif;
@@ -76,10 +77,19 @@ button:disabled {
   outline-offset: 3px;
 }
 
-.log-rings {
-  display: block;
-  color: var(--ring);
+.log-rings-background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.log-rings {
+  position: absolute;
+  display: block;
+  height: auto;
+  color: var(--ring);
 }
 
 .icon {
@@ -97,11 +107,18 @@ button:disabled {
   min-height: 100vh;
 }
 
+.workspace,
+.project-rail {
+  position: relative;
+  isolation: isolate;
+}
+
 .workspace {
   grid-area: 2 / 2;
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background: var(--canvas);
 }
 
 .project-rail {
@@ -428,7 +445,7 @@ button:disabled {
     border-color: Highlight;
   }
 
-  .log-rings {
+  .log-rings-background {
     display: none;
   }
 }

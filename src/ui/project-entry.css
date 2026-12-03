@@ -9,19 +9,16 @@
   text-align: center;
 }
 
-.welcome-heading {
-  position: relative;
-  width: 100%;
+.welcome-rings-upper {
+  inset-block-start: -12vh;
+  inset-inline-end: -11%;
+  width: clamp(230px, 30vw, 440px);
 }
 
-.welcome-rings {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(100%, clamp(220px, 30vw, 420px));
-  height: auto;
-  clip-path: inset(0 0 46%);
-  transform: translate(-50%, -54%);
+.welcome-rings-lower {
+  inset-block-end: -8vh;
+  inset-inline-start: -9%;
+  width: clamp(155px, 20vw, 290px);
 }
 
 .welcome-layout h1 {
@@ -127,7 +124,8 @@
     padding-block: 40px;
   }
 
-  .welcome-rings {
+  .welcome-rings-upper,
+  .welcome-rings-lower {
     display: none;
   }
 }

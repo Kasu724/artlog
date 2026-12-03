@@ -1,11 +1,10 @@
 type LogRingsProps = {
   className: string;
-  count?: 2 | 3 | 4 | 5;
 };
 
 const radii = [8, 18, 28, 38, 48] as const;
 
-export function LogRings({ className, count = 5 }: LogRingsProps) {
+export function LogRings({ className }: LogRingsProps) {
   return (
     <svg
       className={`log-rings ${className}`}
@@ -14,7 +13,7 @@ export function LogRings({ className, count = 5 }: LogRingsProps) {
       aria-hidden="true"
       focusable="false"
     >
-      {radii.slice(-count).map((radius) => (
+      {radii.map((radius) => (
         <circle
           key={radius}
           cx="50"

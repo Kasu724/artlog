@@ -1,11 +1,8 @@
 .settings-page-header {
-  position: relative;
   display: flex;
   align-items: center;
   min-height: clamp(74px, 8vw, 112px);
-  margin: 0 calc(-1 * var(--workspace-padding)) 12px 0;
-  padding-inline-end: var(--workspace-padding);
-  overflow: hidden;
+  margin-bottom: 12px;
 }
 
 .settings-page-header > .page-heading {
@@ -13,12 +10,10 @@
 }
 
 .settings-rings {
-  position: absolute;
   inset-block-start: 0;
-  inset-inline-end: -24px;
-  width: clamp(150px, 16vw, 230px);
-  height: auto;
-  transform: translateY(-50%);
+  inset-inline-end: -36px;
+  width: clamp(165px, 17vw, 240px);
+  transform: translateY(-43%);
 }
 
 .settings-section {
