@@ -17,10 +17,11 @@
 
 .history-rings {
   position: absolute;
-  inset-block-start: 0;
+  inset-block-end: 0;
   inset-inline-start: clamp(174px, 18vw, 244px);
-  width: clamp(180px, 18vw, 260px);
+  width: clamp(128px, 13vw, 180px);
   height: auto;
+  transform: translateY(50%);
 }
 
 .history-layout {

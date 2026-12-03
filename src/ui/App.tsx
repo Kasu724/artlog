@@ -828,7 +828,7 @@ export default function App() {
               <>
                 <div className="history-page-header">
                   <h2 className="page-heading">History</h2>
-                  <LogRings className="history-rings" />
+                  <LogRings className="history-rings" count={3} />
                 </div>
                 <div className="history-layout">
                   <HistoryTimeline

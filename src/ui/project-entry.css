@@ -18,7 +18,7 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: min(100%, clamp(300px, 39vw, 550px));
+  width: min(100%, clamp(220px, 30vw, 420px));
   height: auto;
   clip-path: inset(0 0 46%);
   transform: translate(-50%, -54%);

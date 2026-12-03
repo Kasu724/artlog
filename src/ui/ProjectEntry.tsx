@@ -17,7 +17,7 @@ export function Welcome({
   return (
     <section className="welcome-layout">
       <div className="welcome-heading">
-        <LogRings className="welcome-rings" />
+        <LogRings className="welcome-rings" count={4} />
         <h1>ArtLog</h1>
       </div>
       <button

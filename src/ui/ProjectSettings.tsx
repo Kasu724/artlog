@@ -60,7 +60,7 @@ export function SettingsView({
         <h2 id="settings-title" className="page-heading">
           Project Settings
         </h2>
-        <LogRings className="settings-rings" />
+        <LogRings className="settings-rings" count={2} />
       </div>
       <form id={formId} onSubmit={onSave}>
         <fieldset
