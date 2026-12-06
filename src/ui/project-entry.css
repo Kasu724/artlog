@@ -3,9 +3,9 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: clamp(24px, 4vh, 40px);
+  gap: clamp(16px, 2.4vh, 24px);
   min-width: 0;
-  padding: clamp(235px, 42vh, 395px) var(--workspace-padding) 40px;
+  padding: clamp(150px, 35vh, 360px) var(--workspace-padding) 40px;
   text-align: center;
 }
 
@@ -22,10 +22,8 @@
 }
 
 .welcome-layout h1 {
+  width: min(100%, clamp(285px, 44vw, 440px));
   margin: 0;
-  color: var(--heading);
-  font: 700 clamp(64px, 9vw, 104px)/1.04 var(--heading-font);
-  letter-spacing: -0.04em;
 }
 
 .welcome-action {

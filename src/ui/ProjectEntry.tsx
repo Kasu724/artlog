@@ -1,5 +1,6 @@
 import { useId } from "react";
 import type { RecentProject } from "./recent-projects";
+import { Wordmark } from "./Wordmark";
 import "./project-entry.css";
 
 export function Welcome({
@@ -15,7 +16,9 @@ export function Welcome({
 }) {
   return (
     <section className="welcome-layout">
-      <h1>ArtLog</h1>
+      <h1>
+        <Wordmark background="cream" />
+      </h1>
       <button
         className="primary-button welcome-action"
         onClick={onChooseClip}

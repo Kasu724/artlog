@@ -15,6 +15,7 @@ import type {
   ViewName,
 } from "../types";
 import { Icon } from "./Icon";
+import { Wordmark } from "./Wordmark";
 import { LogRings } from "./LogRings";
 import { ProjectOptions, SettingsView } from "./ProjectSettings";
 import { HistoryTimeline, VersionDetail } from "./History";
@@ -664,13 +665,12 @@ export default function App() {
         <header className="topbar project-topbar">
           <button
             type="button"
-            className="brand-mark quiet-button home-button"
+            className="quiet-button home-button"
             aria-label="ArtLog home"
             disabled={busy}
             onClick={() => void closeProject()}
           >
-            <Icon name="brand" />
-            ArtLog
+            <Wordmark background="rust" alt="" />
           </button>
           <h1
             className="project-title"

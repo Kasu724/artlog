@@ -135,17 +135,10 @@ button:disabled {
   color: var(--rail-text);
 }
 
-.brand-mark {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: inherit;
-  font: 700 clamp(24px, 3vw, 36px)/1 var(--heading-font);
-}
-
-.brand-mark .icon {
-  width: 40px;
-  height: 40px;
+.wordmark {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .project-nav {
@@ -368,21 +361,21 @@ button:disabled {
 
 .home-button {
   display: inline-flex;
+  align-items: center;
   flex: none;
   padding: 0 5px 0 0;
-  color: var(--rail-text);
-  font-family: var(--heading-font);
-  font-size: clamp(24px, 3vw, 36px);
-  font-weight: 700;
-  line-height: 1;
+}
+
+.home-button .wordmark {
+  width: clamp(88px, 10vw, 116px);
 }
 
 .home-button:hover:not(:disabled) {
   background: var(--rail-hover);
 }
 
-.home-button:disabled {
-  color: var(--rail-muted);
+.home-button:disabled .wordmark {
+  opacity: 0.72;
 }
 
 .page-heading {

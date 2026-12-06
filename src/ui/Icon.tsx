@@ -11,20 +11,9 @@ const paths = {
   warning: "M12 3 2 20h20L12 3Zm0 6v4m0 3v.1",
 } as const;
 
-type IconName = keyof typeof paths | "brand";
+type IconName = keyof typeof paths;
 
 export function Icon({ name }: { name: IconName }) {
-  if (name === "brand") {
-    return (
-      <img
-        className="icon icon-brand"
-        src="/brand/artlog-app-icon.svg"
-        alt=""
-        aria-hidden="true"
-      />
-    );
-  }
-
   return (
     <svg
       className={`icon icon-${name}`}
