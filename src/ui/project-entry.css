@@ -26,6 +26,10 @@
   margin: 0;
 }
 
+.home-shell :is(.welcome-action, .recent-project-button) {
+  border: 0;
+}
+
 .welcome-action {
   width: min(100%, 420px);
   min-height: 64px;
@@ -81,7 +85,6 @@
   width: 100%;
   min-width: 0;
   padding: 10px 13px;
-  border-color: var(--rail-border);
   background: transparent;
   color: var(--rail-text);
   text-align: left;
