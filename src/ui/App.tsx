@@ -732,6 +732,9 @@ export default function App() {
         </aside>
       ) : (
         <aside className="home-rail">
+          <div className="log-rings-background" aria-hidden="true">
+            <LogRings className="home-rail-rings" />
+          </div>
           <RecentProjects
             projects={recentProjects}
             busy={busy}
@@ -746,7 +749,8 @@ export default function App() {
             {!project ? (
               <>
                 <LogRings className="welcome-rings-upper" />
-                <LogRings className="welcome-rings-lower" />
+                <LogRings className="welcome-rings-left" />
+                <LogRings className="welcome-rings-accent" />
               </>
             ) : (
               <LogRings className="settings-rings" />

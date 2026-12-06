@@ -10,15 +10,22 @@
 }
 
 .welcome-rings-upper {
-  inset-block-start: -12vh;
-  inset-inline-end: -11%;
-  width: clamp(230px, 30vw, 440px);
+  top: -7%;
+  right: -5%;
+  width: min(40%, 46vh);
 }
 
-.welcome-rings-lower {
-  inset-block-end: -8vh;
-  inset-inline-start: -9%;
-  width: clamp(155px, 20vw, 290px);
+.welcome-rings-left {
+  top: 39%;
+  left: 0;
+  width: min(27.3%, 31vh);
+  transform: translate(-38%, -50%);
+}
+
+.welcome-rings-accent {
+  top: 75%;
+  left: 54%;
+  width: min(13%, 15vh);
 }
 
 .welcome-layout h1 {
@@ -49,11 +56,21 @@
 }
 
 .home-rail {
+  position: relative;
+  isolation: isolate;
   grid-area: 2 / 1;
   width: clamp(190px, 23vw, 300px);
   padding: clamp(24px, 5vh, 50px) clamp(18px, 2.5vw, 30px);
   border-right: 1px solid var(--rail-border);
   background: var(--rail);
+}
+
+.home-rail-rings {
+  bottom: 0;
+  left: 0;
+  width: min(96%, 33vh);
+  color: var(--rail-ring);
+  transform: translate(-37%, 15%);
 }
 
 @media (min-width: 601px) {
@@ -124,16 +141,18 @@
     gap: 24px;
     padding-block: 40px;
   }
-
-  .welcome-rings-upper,
-  .welcome-rings-lower {
-    display: none;
-  }
 }
 
 @media (max-width: 600px) {
   .home-shell .workspace {
     grid-area: 2 / 1 / 3 / -1;
+  }
+
+  .welcome-rings-upper {
+    top: 0;
+    right: 0;
+    width: min(32%, 35vh);
+    transform: translate(22%, -35%);
   }
 
   .home-rail {
@@ -142,6 +161,13 @@
     padding: 22px var(--workspace-padding);
     border-top: 1px solid var(--rail-border);
     border-right: 0;
+  }
+
+  .home-rail-rings {
+    right: 0;
+    left: auto;
+    width: min(38%, 23vh);
+    transform: translate(23%, 30%);
   }
 
   .recent-projects h2 {
