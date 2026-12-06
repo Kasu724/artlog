@@ -34,7 +34,8 @@
   --radius: 8px;
   --focus: #792b17;
   --heading-font: Georgia, "Times New Roman", serif;
-  --body-font: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --body-font:
+    "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --mono-font: ui-monospace, Consolas, monospace;
   --workspace-padding: clamp(18px, 2.5vw, 36px);
   --page-title-size: clamp(32px, 4vw, 52px);

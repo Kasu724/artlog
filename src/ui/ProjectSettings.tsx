@@ -51,7 +51,10 @@ export function SettingsView({
     settings.tracked.every((path) => project.settings.tracked.includes(path));
   const delayProgress = Math.min(
     100,
-    Math.max(0, ((settings.debounceMs - minDelay) / (maxDelay - minDelay)) * 100),
+    Math.max(
+      0,
+      ((settings.debounceMs - minDelay) / (maxDelay - minDelay)) * 100,
+    ),
   );
   return (
     <section aria-labelledby="settings-title">
@@ -165,7 +168,8 @@ export function SettingsView({
               <p className="settings-help">
                 Before downgrading ArtLog, convert this history to raw and wait
                 for “Raw layout verified.” This turns off compression and can
-                use more disk space. If conversion stops, run it again to finish.
+                use more disk space. If conversion stops, run it again to
+                finish.
               </p>
             </div>
           </div>
